@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+    <link rel="icon" href="">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/master.css">
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg basic-color">
+        <div class="container my-container">
+            <div class="d-flex align-items-center justify-content-center gap-3">
+                <div class="logo rounded-circle d-flex align-items-center justify-content-center ">
+                    <i class="fa-solid fa-utensils fa-lg  brand" style="color: white;"></i>
+                </div>
+                <div>
+                    <h1 class="text-dark">What's For Dinner</h1>
+                    <p>Your daily meal inspiration</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-center gap-4 py-3">
+                <i class="fa-solid fa-bookmark fa-lg second-color icon-link"></i>
+                <i class="fa-solid fa-clock-rotate-left fa-lg second-color icon-link"></i>
+                <i class="fa-solid fa-gear fa-lg second-color icon-link"></i>
+                <img src="imgs/avatar-4.jpg" alt="profile" class="rounded-circle border-2 profile">
+            </div>
+        </div>
+    </nav>
+    <section class="food-card bg-main">
+        <div class="container-fluid  main-content">
+            <div class="row g-0">
+                <div class="col-lg-4 col-md-12 position-relative photo  m-0 px-0">
+                    <img id="meal-img" src="" alt="meal" class=" meal w-100 ">
+                    <div
+                        class="d-flex px-3 py-2 align-items-center justify-content-center gap-2 basic-color rounded-pill position-absolute z-3 review">
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <h5 id="meal-rating" class="m-0"></h5>
+                        <p id="meal-reviews" class="m-0"></p>
+                    </div>
+                    <div
+                        class="d-flex  align-items-center justify-content-around gap-2  basic-color rounded-4  position-absolute z-3 time">
+                        <div class="text-center">
+                            <i class="fa-solid fa-clock main-color fa-xl "></i>
+                            <p class="m-0">Prep Time</p>
+                            <h5 id="meal-preptime" class="m-0"></h5>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa-solid fa-fire-burner fa-xl " style="color: #fb2c36;"></i>
+                            <p class="m-0">Cook Time</p>
+                            <h5 id="meal-cooktime" class="m-0"></h5>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa-solid fa-users fa-xl " style="color: #2b7fff;"></i>
+                            <p class="m-0">Servings</p>
+                            <h5 id="meal-serving" class="m-0"></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-12 content basic-color py-5 px-5">
+                    <div class="d-flex align-items-center justify-content-between mb-5">
+                        <div class="desc">
+                            <div class="d-flex align-items-center mb-2">
+                                <div id="meal-level" class="text-success rounded-pill"></div>
+                                <div id="meal-type" class="text-primary rounded-pill"></div>
+                            </div>
+                            <h2 id="meal-name"></h2>
+                            <p id="meal-desc" class="m-0"></p>
+                        </div>
+                        <div class="d-flex gap-2 fav ">
+                            <div class="d-flex align-items-center justify-content-center rounded-3"><i
+                                    class="fa-solid fa-bookmark main-color"></i></div>
+                            <div class="d-flex align-items-center justify-content-center rounded-3"><i
+                                    class="fa-solid fa-share-nodes main-color"></i></div>
+                        </div>
+                    </div>
+                    <div id="extend-message" class=" py-2 d-none mt-3  d-flex align-items-center gap-3">
+                        <i class="fa-solid fa-triangle-exclamation  fa-lg" ></i>
+                        <div>
+                            <h5 class="m-0">Extended Preparation Time</h5>
+                            <p class="text-danger m-0">This recipe requires more than 45 minutes to prepare. Plan accordingly!</p>
+                        </div>
+                    </div>
+                    <div>
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item tab-btn" role="presentation">
+                                <button class="nav-link active" id="ingredients-tab" data-bs-toggle="tab"
+                                    data-bs-target="#ingredients-tab-pane" type="button" role="tab"
+                                    aria-controls="ingredients-tab-pane" aria-selected="true"><i
+                                        class="fa-solid fa-list-check me-1"></i> Ingredients</button>
+                            </li>
+                            <li class="nav-item tab-btn" role="presentation">
+                                <button class="nav-link" id="instructions-tab" data-bs-toggle="tab"
+                                    data-bs-target="#instructions-tab-pane" type="button" role="tab"
+                                    aria-controls="instructions-tab-pane" aria-selected="false"><i
+                                        class="fa-solid fa-book-open me-1"></i> Instructions</button>
+                            </li>
+                            <li class="nav-item tab-btn" role="presentation">
+                                <button class="nav-link" id="nutrition-tab" data-bs-toggle="tab"
+                                    data-bs-target="#nutrition-tab-pane" type="button" role="tab"
+                                    aria-controls="nutrition-tab-pane" aria-selected="false"><i
+                                        class="fa-solid fa-chart-pie me-1"></i> Nutrition</button>
+                            </li>
+                            <li class="nav-item tab-btn" role="presentation">
+                                <button class="nav-link" id="chef-tab" data-bs-toggle="tab"
+                                    data-bs-target="#chef-tab-pane" type="button" role="tab"
+                                    aria-controls="chef-tab-pane" aria-selected="false"><i
+                                        class="fa-solid fa-lightbulb me-1"></i> Chef's Tips</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="ingredients-tab-pane" role="tabpanel" aria-labelledby="ingredients-tab" tabindex="0">
+                            </div>
+                            <div class="tab-pane fade" id="instructions-tab-pane" role="tabpanel" aria-labelledby="instructions-tab" tabindex="0">
+                            </div>
+                            <div class="tab-pane fade" id="nutrition-tab-pane" role="tabpanel" aria-labelledby="nutrition-tab" tabindex="0">
+                            </div>
+                            <div class="tab-pane fade" id="chef-tab-pane" role="tabpanel" aria-labelledby="chef-tab" tabindex="0">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="text-white try" id="tryRecipe"><i class="fa-solid fa-rotate text-white"></i> Try Another
+                        Recipe</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        const links = document.querySelectorAll('.nav-link');
+
+        links.forEach(link => {
+            link.addEventListener('click', function () {
+
+                // Remove active class from all links
+                links.forEach(l => l.classList.remove('active'));
+
+                // Add active class to clicked one
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
